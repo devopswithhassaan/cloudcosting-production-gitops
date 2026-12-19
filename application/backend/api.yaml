@@ -1,3 +1,9 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: cloudcost-backend
+  namespace: app
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -9,7 +15,7 @@ spec:
   selector:
     matchLabels:
       app: api
-  strategy:                    
+  strategy:
     type: RollingUpdate
     rollingUpdate:
       maxUnavailable: 1
@@ -19,6 +25,7 @@ spec:
       labels:
         app: api
     spec:
+      serviceAccountName: cloudcost-backend      # pods get AWS role credentials, no access keys
       imagePullSecrets:
         - name: dockerhub-secret
       containers:
@@ -27,14 +34,18 @@ spec:
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: api-env                    # created from backend.env (Step 4)
           securityContext:
             runAsUser: 1000
             runAsGroup: 1000
             runAsNonRoot: true
+            allowPrivilegeEscalation: false
           resources:
             requests:
               cpu: "50m"
-              memory: "64Mi"
+              memory: "128Mi"
             limits:
               cpu: "250m"
               memory: "384Mi"
@@ -42,12 +53,12 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: api-svc
+  name: backend                    # nginx in the UI proxies to http://backend:8000
   namespace: app
 spec:
   type: ClusterIP
   selector:
-    app: ui
+    app: api                       # was "ui", which sent traffic to the frontend pods
   ports:
-    - port: 80        
-      targetPort: 8000 
+    - port: 8000
+      targetPort: 8000
