@@ -53,7 +53,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: backend                    # nginx in the UI proxies to http://backend:8000
+  name: api-svc                    # nginx in the UI proxies to http://backend:8000
   namespace: app
 spec:
   type: ClusterIP
