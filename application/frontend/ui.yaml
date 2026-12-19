@@ -23,7 +23,7 @@ spec:
         - name: dockerhub-secret
       containers:
         - name: invoicex-ui
-          image: devopswithhassaan/frontend:4ed4e58bb305ffbbeef5f00693079c0c6ec1c3d4
+          image: devopswithhassaan/frontend:3bee0ea62d816451eddc673266cb273f152dd198
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80
