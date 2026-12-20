@@ -30,7 +30,7 @@ spec:
         - name: dockerhub-secret
       containers:
         - name: api
-          image: devopswithhassaan/backend:65a4db768c7e5a854ad14f0d9cfcd64778e78549
+          image: devopswithhassaan/backend:cd7eed7e25beb7f8c9d10f62c39cd9181fc3c87f
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
